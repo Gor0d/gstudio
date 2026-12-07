@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { categories, projects } from "@/content/projects";
+import { categories, publicProjects as projects } from "@/content/projects";
 import { ProjectCard } from "./project-card";
 
 export function ProjectGrid() {

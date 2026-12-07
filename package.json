@@ -13,8 +13,11 @@
     "build:vercel": "next build",
     "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "typecheck": "tsc --noEmit",
+    "test:commercial": "node --experimental-strip-types --test tests/leads.test.ts tests/catalog.test.ts",
     "db:generate": "drizzle-kit generate",
-    "build:sites": "node scripts/run-framework.mjs build"
+    "build:sites": "node scripts/run-framework.mjs build",
+    "prospeccao": "node --experimental-strip-types scripts/gerar-prospeccao.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

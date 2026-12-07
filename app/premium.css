@@ -1,11 +1,11 @@
 /* Canonical tokens and shared components. Legacy illustrations keep their own palettes. */
 :root {
   --bg: #0B0F0B;
-  --surface: #131B15;
+  --surface: #141A14;
   --surface-2: #202a22;
   --border: #26302A;
-  --text: #F5F7F2;
-  --text-muted: #AEB8AE;
+  --text: #E6F0E6;
+  --text-muted: #C7D8C7;
   --accent: #B8FF67;
   --accent-ink: #0B0F0B;
   --error: #ffb9ab;
