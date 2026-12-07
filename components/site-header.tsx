@@ -6,7 +6,7 @@ import { useMotionPreferences } from "./motion-provider";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-const links = [["Soluções", "/servicos"], ["Projetos", "/projetos"], ["Como trabalhamos", "/#processo"], ["Sobre", "/sobre"]];
+const links = [["Início", "/"], ["Produtos", "/produtos"], ["Soluções", "/solucoes"], ["Projetos", "/projetos"], ["Sobre", "/sobre"], ["Contato", "/contato"]];
 export function SiteHeader() {
   const pathname = usePathname();
   const { enabled } = useMotionPreferences();
@@ -47,7 +47,7 @@ export function SiteHeader() {
   return <header className={"site-header" + (scrolled ? " is-scrolled" : "")}><div className="shell header-inner">
     <BrandLogo onClick={() => setHash("")} />
     <nav className="desktop-nav" aria-label="Navegação principal">{navLinks()}</nav>
-    <Link href="/contato" aria-current={pathname === "/contato" ? "page" : undefined} className="button button-small header-cta">Orçamento <ArrowUpRight size={15} /></Link>
+    <Link href="/contato" aria-current={pathname === "/contato" ? "page" : undefined} className="button button-small header-cta">Solicitar orçamento <ArrowUpRight size={15} /></Link>
     <button ref={trigger} className="mobile-menu-trigger" aria-label="Abrir menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}><Menu size={23} /></button>
     <dialog ref={dialog} id="mobile-menu" className="mobile-menu-dialog" aria-labelledby="mobile-menu-title" onKeyDown={trapFocus} onCancel={close} onClose={() => { setOpen(false); trigger.current?.focus(); }} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className="mobile-menu-content"><div className="mobile-menu-top"><span id="mobile-menu-title">Explorar a Gorod</span><button className="mobile-menu-close" aria-label="Fechar menu" onClick={close} autoFocus><X size={24} /></button></div><nav aria-label="Navegação móvel">{navLinks(true)}<Link href="/contato" className="button" onClick={close}>Conversar sobre um projeto <ArrowUpRight size={17} /></Link></nav></div>

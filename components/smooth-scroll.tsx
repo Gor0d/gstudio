@@ -1,7 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { setLenis } from "@/lib/lenis";
@@ -11,9 +11,19 @@ export function SmoothScroll() {
   const { enabled } = useMotionPreferences();
   const pathname = usePathname();
   const previousRoute = useRef<string | null>(null);
+  const fromHistory = useRef(false);
+  useEffect(() => {
+    const onPopState = () => { fromHistory.current = true; };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
   useGSAP(() => {
+    const isFirstRender = previousRoute.current === null;
     const routeChanged = previousRoute.current !== pathname;
     previousRoute.current = pathname;
+    // Voltar/avançar restaura a posição; uma navegação nova por link começa no topo.
+    if (routeChanged && !isFirstRender && !location.hash && !fromHistory.current) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (routeChanged) fromHistory.current = false;
     if (!enabled) return;
     const lenis = new Lenis({ autoRaf: false, lerp: .09, smoothWheel: true, syncTouch: false,
       prevent: node => Boolean(node.closest("dialog, [data-lenis-prevent]")) || Boolean(document.querySelector("dialog[open]")),

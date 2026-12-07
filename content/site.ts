@@ -1,10 +1,11 @@
+import { digitalPrices, digitalPriceNote } from "./solutions.ts";
 export const SITE_URL = "https://gorod-studio.vercel.app";
 export const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Gorod Studio — Sistemas, dados e IA para a operação funcionar." };
 
 export const pricing = {
-  landing: { label: "Landing page", from: 1490 },
-  institutional: { label: "Site institucional", from: 2990 },
-  note: "Valores indicativos. Escopo, prazo e integrações influenciam o orçamento final.",
+  landing: { label: "Landing page", from: digitalPrices.landing },
+  institutional: { label: "Site institucional", from: digitalPrices.site },
+  note: digitalPriceNote,
   custom: "Sob medida, mediante diagnóstico e orçamento.",
 };
 
@@ -12,9 +13,9 @@ export function formatBRL(value: number) {
   return `R$ ${value.toLocaleString("pt-BR")}`;
 }
 
-export const tagline = "Tecnologia que transforma processos em resultados.";
+export const tagline = "Tecnologia que transforma negócios.";
 export const centralMessage =
-  "Desenvolvemos sites, sistemas empresariais, dashboards de Business Intelligence e soluções de inteligência artificial para empresas que desejam vender melhor, automatizar processos e crescer com tecnologia.";
+  "Desenvolvemos experiências digitais, sistemas inteligentes, automações e soluções de dados para empresas que querem crescer com tecnologia.";
 
 export type Faq = { q: string; a: string };
 
@@ -90,12 +91,13 @@ export const divisions: Division[] = [
     short: "Assistentes, agentes com ferramentas e APIs, RAG, automação e integração entre sistemas.",
     problem: "A equipe repete tarefas previsíveis ou há um caso de uso concreto para IA.",
     intro: "Automação e IA aplicadas a um processo específico, com limites claros, revisão humana quando necessário e medição do resultado.",
-    deliverables: ["Assistentes inteligentes", "Agentes de IA com ferramentas e APIs", "RAG sobre documentos e bases", "Automação de processos", "Integração entre sistemas", "Modelos preditivos e análise de dados, quando adequados"],
+    deliverables: ["Assistentes inteligentes", "Agentes de IA com ferramentas e APIs", "Servidores MCP e conectores para ERP", "RAG sobre documentos e bases", "Automação de processos", "Integração entre sistemas", "Modelos preditivos e análise de dados, quando adequados"],
     signs: ["Tarefas repetitivas ocupam a equipe", "Sistemas exigem copiar e colar", "Há uma base de conhecimento que poderia ser consultada"],
     pricing: pricing.custom,
     notice: "Demonstramos competência em IA por produtos e estudos identificados com o estágio real. Ainda não apresentamos uma implantação comercial de IA em produção como case.",
     cta: "Solicitar diagnóstico de IA",
     faq: [
+      { q: "O que é um servidor MCP e para que serve num ERP?", a: "MCP é um padrão aberto para conectar assistentes de IA a sistemas e dados. Um conector sobre o seu ERP permite perguntar em linguagem natural (por exemplo, consultar indicadores ou registros) sem exportar planilhas. Projetamos com permissões mínimas, registro de uso e, no início, somente leitura; qualquer ação que grave dados exige aprovação humana." },
       { q: "IA serve para qualquer processo?", a: "Não. Muitas vezes uma automação simples resolve melhor. Dizemos quando IA não é necessária." },
       { q: "A IA pode errar?", a: "Sim. Por isso projetamos validações, limites e revisão humana para decisões sensíveis." },
       { q: "Vocês já têm casos em produção?", a: "Temos o EconomIA (produto publicado) e um estudo experimental. O estágio de cada projeto está indicado na página de projetos." },
@@ -140,11 +142,16 @@ export const homeFaq: Faq[] = [
 
 export const serviceOptions = [
   ["", "Ainda não sei / outro"],
+  ["tap", "Gorod Tap — displays e cartões NFC / QR Code"],
+  ["configurator", "Gorod Configurator — personalização 3D"],
   ["web", "Gorod Web — sites e e-commerce"],
   ["systems", "Gorod Systems — sistemas e PDV"],
   ["intelligence", "Gorod Intelligence — BI e dados"],
-  ["ai", "Gorod AI & Automation"],
+  ["automation", "Automações e integrações — RPA e APIs"],
+  ["ai", "Gorod AI — inteligência artificial"],
+  ["health", "Tecnologia para saúde — MaisFisio e soluções assistenciais"],
 ] as const;
 
+export const customizationOptions = ["Ainda não sei", "Padrão, sem personalização", "Logotipo e cores da empresa", "Arte exclusiva"];
 export const budgetOptions = ["Prefiro conversar", "Até R$ 3 mil", "R$ 3 mil a R$ 10 mil", "R$ 10 mil a R$ 30 mil", "Acima de R$ 30 mil"];
 export const deadlineOptions = ["Sem urgência", "Até 30 dias", "1 a 3 meses", "Mais de 3 meses"];

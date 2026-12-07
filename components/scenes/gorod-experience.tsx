@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLayoutEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { divisions } from "@/content/site";
 import { Flip, gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { HeroMarquee } from "@/components/hero-marquee";
@@ -56,7 +56,7 @@ export function GorodExperience() {
 
   return <div ref={root} className="gorod-experience" data-scene-owned>
     <section className="concept-hero" aria-labelledby="concept-title">
-      <div className="shell concept-hero-grid"><div className="concept-hero-copy"><p className="mono concept-location">BELÉM, BRASIL · CONEXÕES SEM FRONTEIRAS</p><h1 id="concept-title" className="concept-title" aria-label="Sistemas, dados e IA para a operação funcionar."><span className="concept-title-line">Sistemas,</span>{" "}<span className="concept-title-line">dados e IA</span>{" "}<span className="concept-title-line">para a operação</span>{" "}<span className="concept-title-line concept-title-outline">funcionar.</span></h1><p className="concept-intro">Do primeiro rascunho ao produto em uso. Conectamos estratégia, design e engenharia ao trabalho que acontece de verdade.</p><div className="concept-hero-actions"><Link href="/#briefing" className="button">Conte o seu desafio <ArrowUpRight size={18} /></Link><Link href="/#processo" className="concept-text-link">Veja o processo <ArrowDown size={16} /></Link></div><div className="concept-hero-bottom"><span className="mono">O PRODUTO COMEÇA ANTES DO CÓDIGO.</span><StudioMotion /></div></div><div className="panel-dock hero-panel-dock"><div className="panel-traveller" data-device="desktop"><GorodPanel phase="sketch" mode="systems" /></div></div></div>
+      <div className="shell concept-hero-grid"><div className="concept-hero-copy"><p className="mono concept-location">BELÉM, BRASIL · CONEXÕES SEM FRONTEIRAS</p><h1 id="concept-title" className="concept-title" aria-label="Tecnologia que transforma negócios."><span className="concept-title-line">Tecnologia que</span>{" "}<span className="concept-title-line">transforma</span>{" "}<span className="concept-title-line concept-title-outline">negócios.</span></h1><p className="concept-intro">Desenvolvemos produtos inteligentes, experiências digitais e sistemas personalizados para conectar empresas, pessoas e oportunidades.</p><div className="concept-hero-actions"><Link href="/solucoes" className="button">Explorar soluções <ArrowUpRight size={18} /></Link><Link href="/projetos" className="concept-text-link">Conhecer nossos projetos <ArrowUpRight size={16} /></Link></div><div className="concept-hero-bottom"><span className="mono">GOROD TAP · GOROD CONFIGURATOR · GOROD DIGITAL</span><StudioMotion /></div></div><div className="panel-dock hero-panel-dock"><div className="panel-traveller" data-device="desktop"><GorodPanel phase="sketch" mode="systems" /></div></div></div>
       <span className="hero-editorial-mark" aria-hidden="true">Da ideia.<br />Ao uso.</span>
     </section>
 
