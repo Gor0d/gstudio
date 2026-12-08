@@ -56,6 +56,8 @@ export type Product = {
   applications: string[];
   /** Fotos, mockups e capturas. Vazio = o site mostra uma ilustração esquemática identificada. */
   gallery: GalleryItem[];
+  /** Mockup usado nos cards; não substitui uma foto real na galeria. */
+  thumbnail?: { src: string; alt: string };
   /** Avisos de transparência exibidos na página do produto. */
   limits?: string[];
   faq: Faq[];
@@ -89,6 +91,7 @@ export const products: Product[] = [
     audience: ["Pequenos estabelecimentos", "Profissionais autônomos", "Barbearias", "Salões de beleza"],
     customization: ["Nome do estabelecimento", "Destino do toque e do QR Code", "Texto de chamada"],
     applications: ["Pedir avaliações no Google", "Levar ao Instagram", "Abrir conversa no WhatsApp"],
+    thumbnail: { src: "/images/products/gorod-tap-essential.webp", alt: "Mockup da plaquinha NFC compacta Essential, retangular e preta" },
     gallery: [],
     faq: [
       nfcQrFaq,
@@ -117,6 +120,7 @@ export const products: Product[] = [
     audience: ["Restaurantes", "Clínicas", "Cafeterias", "Academias", "Lojas"],
     customization: ["Logotipo", "Cores da marca", "Texto e destino do toque e do QR Code"],
     applications: ["Avaliações do Google", "Redes sociais", "Contato e agendamento"],
+    thumbnail: { src: "/images/products/gorod-tap-business.webp", alt: "Mockup da plaquinha NFC Business, com área para personalização de marca" },
     gallery: [],
     faq: [
       nfcQrFaq,
@@ -144,6 +148,7 @@ export const products: Product[] = [
     audience: ["Restaurantes e gastronomia", "Hotelaria", "Lojas e boutiques", "Eventos"],
     customization: ["Formato do corte", "Arte e identidade visual", "Frente e verso", "Destino do toque e do QR Code"],
     applications: ["Avaliações do Google", "Instagram e redes sociais", "Cardápio ou catálogo digital"],
+    thumbnail: { src: "/images/products/gorod-tap-signature.webp", alt: "Mockup da plaquinha NFC Signature, com recorte e arte personalizados" },
     gallery: [],
     faq: [
       nfcQrFaq,
@@ -261,6 +266,7 @@ export const products: Product[] = [
     audience: ["Fabricantes de personalizados", "Lojas virtuais", "Brindes corporativos"],
     customization: ["Produto, materiais e cores", "Regras de personalização", "Integração com o seu site ou sistema"],
     applications: ["Orçamento interativo", "E-commerce de personalizados", "Demonstração de produto"],
+    thumbnail: { src: "/images/products/gorod-configurator-produto.webp", alt: "Mockup de uma garrafa genérica ao lado de seu modelo 3D e opções de cores" },
     gallery: [],
     faq: [
       { q: "Existe uma demonstração pública?", a: "A demonstração própria ainda não está publicada. Você pode solicitar uma demonstração comercial." },
