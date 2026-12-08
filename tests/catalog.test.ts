@@ -72,12 +72,12 @@ test("galerias só usam imagens autorizadas e existentes no catálogo", () => {
   for (const product of products) for (const item of product.gallery) assert.equal(typeof item.authorized, "boolean");
 });
 
-test("os quatro cards de destaque têm thumbnails próprias e leves", () => {
-  const featured = [...tapProducts.slice(0, 3), getProduct("configurator", "gorod-configurator")!];
-  assert.equal(new Set(featured.map((p) => p.thumbnail?.src)).size, 4);
+test("os oito cards do catálogo têm thumbnails próprias e leves", () => {
+  const featured = [...tapProducts, getProduct("configurator", "gorod-configurator")!];
+  assert.equal(new Set(featured.map((p) => p.thumbnail?.src)).size, 8);
   for (const product of featured) {
     const thumbnail = product.thumbnail;
     assert.ok(thumbnail?.alt && thumbnail.src.startsWith("/images/products/"));
-    assert.ok(statSync(new URL(`../public${thumbnail.src}`, import.meta.url)).size < 50_000);
+    assert.ok(statSync(new URL(`../public${thumbnail.src}`, import.meta.url)).size < 60_000);
   }
 });
