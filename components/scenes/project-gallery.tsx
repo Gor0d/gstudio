@@ -7,7 +7,7 @@ import { publicProjects as projects, stageLabels } from "@/content/projects";
 import { ProjectVisual } from "@/components/project-visual";
 import { useMotionPreferences } from "@/components/motion-provider";
 
-const selected = ["economia", "visionlol", "honormed", "ponto-digital-pro"].map(slug => projects.find(project => project.slug === slug)!);
+const selected = ["gorod-tap", "gorod-configurator", "gorod-hunter", "economia"].map(slug => projects.find(project => project.slug === slug)!);
 const pad = (value: number) => String(value).padStart(2, "0");
 
 export function ProjectGallery() {

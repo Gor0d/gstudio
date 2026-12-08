@@ -116,6 +116,12 @@ a:hover > svg:last-child, a:hover .path-action svg, .project-card:hover .project
 .stage-badge { color: var(--accent); }
 .image-visual.image-contain { background: var(--illustration-bg); }
 .image-visual.image-contain img { object-fit: contain; object-position: center; }
+.image-visual.image-artwork { background: #0b0f0b; }
+.project-card .image-artwork, .case-hero > .image-artwork { min-height: 0; aspect-ratio: 2.1; }
+.image-visual.image-artwork img { object-fit: cover; object-position: center; }
+@media (max-width: 760px) {
+  .project-card .image-artwork, .case-hero > .image-artwork { aspect-ratio: 16 / 9; }
+}
 .illustration-caption { position: absolute; bottom: 10px; left: 10px; z-index: 7; padding: 5px 9px; border-radius: 5px; color: var(--illustration-ink); background: var(--illustration-bg); font: 500 12px/1.4 var(--font-inter), sans-serif; }
 .project-visual { --muted: var(--illustration-muted); --ink: var(--illustration-ink); }
 .finance-bars { height: 170px; min-height: 170px; }
