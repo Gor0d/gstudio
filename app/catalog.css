@@ -4,6 +4,8 @@
 .product-card:hover{border-color:var(--lime)}
 .product-card-visual{position:relative;display:block;aspect-ratio:4/3;border-bottom:1px solid var(--line);background:#0B0F0B}
 .product-card-visual img{object-fit:cover}
+.product-card-visual .product-card-logo{position:absolute;z-index:1;inset:10px auto auto 10px;width:clamp(72px,33%,125px);height:auto;padding:5px 6px;border-radius:3px;background:#0b0f0bec;object-fit:contain;pointer-events:none}
+.product-card-mockup{position:absolute;inset:auto auto 8px 10px;padding:2px 5px;border-radius:3px;background:#0b0f0bec;color:#e6f0e6;font-size:11px;line-height:1.35;pointer-events:none}
 .product-card-copy{display:flex;flex-direction:column;gap:10px;padding:24px;flex:1}
 .product-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
 .product-card-meta .mono{font-size:10px;letter-spacing:.06em;color:var(--muted)}
