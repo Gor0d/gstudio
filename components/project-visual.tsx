@@ -7,7 +7,7 @@ export function ProjectVisual({ project, priority = false }: { project: Project;
     return <div className="project-visual visual-tap" style={{ viewTransitionName: "project-" + project.slug } as React.CSSProperties}><ProductSchematic product={{ slug: "signature", name: project.title, division: "tap" }} caption={false} /></div>;
   }
   if (project.visual === "image" && project.image) {
-    return <div className={"project-visual image-visual" + (project.slug === "economia" ? " image-contain" : "")} style={{ "--project-accent": project.accent, viewTransitionName: "project-" + project.slug } as React.CSSProperties}><Image src={project.image} alt={project.imageAlt || ""} fill sizes="(max-width: 760px) 92vw, 54vw" priority={priority} /></div>;
+    return <div className={"project-visual image-visual" + (project.imageFit === "artwork" ? " image-artwork" : project.slug === "economia" ? " image-contain" : "")} style={{ "--project-accent": project.accent, viewTransitionName: "project-" + project.slug } as React.CSSProperties}><Image src={project.image} alt={project.imageAlt || ""} fill sizes="(max-width: 760px) 92vw, 54vw" priority={priority} /></div>;
   }
   return <div className={`project-visual visual-${project.visual}`} style={{ "--project-accent": project.accent, viewTransitionName: "project-" + project.slug } as React.CSSProperties} role="img" aria-label={`Visual conceitual da interface ${project.title}`}>
     <span className="illustration-caption">Interface ilustrativa · dados de demonstração</span>
