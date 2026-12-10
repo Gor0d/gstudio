@@ -31,7 +31,7 @@ export const divisionInfo: Record<ProductDivision, { name: string; tagline: stri
     name: "Gorod Configurator",
     tagline: "Seu produto. Do jeito que seu cliente imagina.",
     path: "/produtos/gorod-configurator",
-    summary: "Visualização e personalização interativa de produtos em 3D, direto no navegador.",
+    summary: "Visualização e personalização interativa de produtos em 3D, direto no navegador, com prova de medidas em realidade aumentada.",
   },
 };
 
@@ -260,25 +260,28 @@ export const products: Product[] = [
     name: "Gorod Configurator",
     division: "configurator",
     category: "Personalização 3D",
-    shortDescription: "Seu cliente vê e personaliza o produto em 3D no navegador antes de comprar ou pedir orçamento.",
+    shortDescription: "Seu cliente vê, personaliza e confere as medidas do produto em 3D antes de comprar ou pedir orçamento.",
     description: [
-      "Uma experiência interativa de visualização e personalização de produtos em 3D, que roda no navegador, sem instalar nada.",
+      "Uma experiência interativa de visualização e personalização de produtos em 3D, que roda no navegador, sem instalar nada: garrafas, canetas, brindes corporativos, acrílicos, troféus e outras peças personalizáveis.",
+      "Para produtos grandes, como geladeiras, fogões, armários e camas, a prova de medidas em realidade aumentada mostra o produto em tamanho real no ambiente do cliente antes da compra.",
       "A tecnologia está sendo consolidada em um configurador genérico, a partir da experiência com um protótipo de garrafas personalizadas.",
     ],
-    features: ["Visualização em 360°", "Rotação e zoom", "Personalização de cores", "Nomes e textos", "Aplicação de logotipos", "Simulação de gravação a laser", "Visualização de materiais", "Integração com e-commerce"],
+    features: ["Visualização em 360°", "Rotação e zoom", "Personalização de cores", "Nomes e textos", "Aplicação de logotipos", "Simulação de gravação a laser", "Visualização de materiais", "Novos produtos a partir de medidas ou modelo 3D", "Prova de medidas em realidade aumentada", "Integração com e-commerce"],
     availability: "em-desenvolvimento",
-    audience: ["Fabricantes de personalizados", "Lojas virtuais", "Brindes corporativos"],
+    audience: ["Fabricantes de personalizados", "Lojas virtuais", "Brindes corporativos", "Lojas de eletrodomésticos e móveis"],
     customization: ["Produto, materiais e cores", "Regras de personalização", "Integração com o seu site ou sistema"],
-    applications: ["Orçamento interativo", "E-commerce de personalizados", "Demonstração de produto"],
+    applications: ["Orçamento interativo", "E-commerce de personalizados", "Demonstração de produto", "Conferência de medidas antes da compra"],
     thumbnail: { src: "/images/products/gorod-configurator-produto.webp", alt: "Mockup de uma garrafa genérica ao lado de seu modelo 3D e opções de cores" },
     gallery: [],
     faq: [
       { q: "Existe uma demonstração pública?", a: "A demonstração própria ainda não está publicada. Você pode solicitar uma demonstração comercial." },
       { q: "Quanto custa?", a: "Depende do produto, do número de variações e da integração. Definimos o escopo antes de qualquer valor." },
       { q: "Funciona no celular?", a: "O objetivo é funcionar em desktop e celular. O desempenho em cada aparelho é validado em cada projeto." },
+      { q: "Dá para usar com produtos que não são garrafas?", a: "Sim. O configurador está sendo generalizado para canetas, brindes, acrílicos, troféus e outras peças. Cada novo produto parte das medidas ou de um modelo 3D." },
+      { q: "Como funciona a prova de medidas em realidade aumentada?", a: "Pelo celular, o cliente vê o produto em tamanho real no próprio ambiente. O recurso está em desenvolvimento e a precisão depende do aparelho; as medidas devem ser confirmadas antes da compra." },
     ],
     related: [],
-    seo: { title: "Gorod Configurator — configurador 3D de produtos personalizados", description: "Visualização e personalização de produtos em 3D no navegador: garrafas, brindes, acrílicos, troféus e peças com gravação a laser." },
+    seo: { title: "Gorod Configurator — configurador 3D e prova de medidas em realidade aumentada", description: "Visualização e personalização de produtos em 3D no navegador: garrafas, canetas, brindes, acrílicos e troféus. Prova de medidas em realidade aumentada para eletrodomésticos e móveis." },
     quoteMessage: "Olá! Conheci o {produto} pelo site e gostaria de solicitar uma demonstração e um orçamento.",
   },
 ];
@@ -323,9 +326,11 @@ export const configuratorCapabilities: { label: string; state: "demonstrado" | "
   { label: "Visualização de materiais", state: "sob-desenvolvimento" },
   { label: "Configuração de produtos com regras", state: "sob-desenvolvimento" },
   { label: "Integração com e-commerce", state: "sob-desenvolvimento" },
+  { label: "Novos produtos a partir de medidas ou modelo 3D", state: "sob-desenvolvimento" },
+  { label: "Prova de medidas em realidade aumentada", state: "sob-desenvolvimento" },
 ];
 
-export const configuratorSegments = ["Garrafas térmicas", "Copos e growlers", "Brindes corporativos", "Acrílicos", "Troféus", "Placas personalizadas", "Produtos com gravação a laser", "Joalherias", "Móveis", "E-commerces de produtos personalizáveis"];
+export const configuratorSegments = ["Garrafas térmicas", "Copos e growlers", "Canetas e brindes corporativos", "Acrílicos", "Troféus", "Placas personalizadas", "Produtos com gravação a laser", "Joalherias", "Eletrodomésticos", "Móveis e colchões", "E-commerces de produtos personalizáveis"];
 export const configuratorModalities = [
   ["Configurador 3D independente", "Uma página própria para o seu produto, com link compartilhável."],
   ["Integrado ao site do cliente", "Embutido no seu site ou loja virtual."],
