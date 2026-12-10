@@ -6,6 +6,7 @@ export const segmentBundles: SegmentBundle[] = [
   { id: "restaurantes", name: "Restaurantes", summary: "Do toque na mesa ao pedido: avaliações, cardápio e caixa conversando entre si.", offers: [
     { label: "Displays NFC", href: "/produtos/gorod-tap/signature" },
     { label: "Cardápio digital", href: "/produtos/gorod-tap/menu" },
+    { label: "Porções em realidade aumentada", href: "/projetos/gorod-mesa-ar" },
     { label: "Site institucional", href: "/solucoes/sites" },
     { label: "PDV", href: "/solucoes/pdv" },
   ] },
