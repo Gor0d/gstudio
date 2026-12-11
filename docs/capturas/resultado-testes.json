@@ -100,6 +100,26 @@
     "detail": ""
   },
   {
+    "name": "desktop solucao-nfse: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop solucao-nfse: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop solucao-rt: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop solucao-rt: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
     "name": "desktop projetos: sem scroll horizontal",
     "pass": true,
     "detail": "overflow=0"
@@ -230,6 +250,26 @@
     "detail": ""
   },
   {
+    "name": "mobile solucao-nfse: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile solucao-nfse: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile solucao-rt: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile solucao-rt: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
     "name": "mobile projetos: sem scroll horizontal",
     "pass": true,
     "detail": "overflow=0"
@@ -260,7 +300,7 @@
     "detail": ""
   },
   {
-    "name": "Signature mostra preço inicial",
+    "name": "Signature sem preço publicado (Sob orçamento)",
     "pass": true,
     "detail": ""
   },
@@ -270,7 +310,7 @@
     "detail": "https://wa.me/5591982837669?text=Olá! Conheci o Gorod Tap Signature pelo site e gostaria de solicitar um orçamento para "
   },
   {
-    "name": "Essential com preço oculto (Sob consulta)",
+    "name": "Essential sem preço publicado",
     "pass": true,
     "detail": ""
   },
@@ -280,7 +320,7 @@
     "detail": ""
   },
   {
-    "name": "Búfalo não aparece em /projetos",
+    "name": "Projetos ocultos não aparecem em /projetos",
     "pass": true,
     "detail": ""
   },
@@ -296,6 +336,46 @@
   },
   {
     "name": "Configurator separa demonstrado de sob desenvolvimento",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Sem \"a partir de R$\" em /",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Sem \"a partir de R$\" em /produtos",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Sem \"a partir de R$\" em /solucoes",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Sem \"a partir de R$\" em /solucoes/landing-pages",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Sem \"a partir de R$\" em /solucoes/sites",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "/precos redireciona para /solucoes",
+    "pass": true,
+    "detail": "http://localhost:3000/solucoes"
+  },
+  {
+    "name": "Calculadora credita a Receita Federal e linka o repositório oficial",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Emissor NFS-e delimita escopo (Belém, sem NF-e/NFC-e)",
     "pass": true,
     "detail": ""
   },
@@ -370,7 +450,7 @@
     "detail": ""
   },
   {
-    "name": "Links internos (51 únicos) sem quebra",
+    "name": "Links internos (53 únicos) sem quebra",
     "pass": true,
     "detail": ""
   }

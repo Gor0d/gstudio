@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { catalogConfig, getProduct, priceLabel, products, productPath, showsPrice, tapProducts } from "../content/catalog.ts";
+import { getProduct, priceLabel, products, productPath, tapProducts } from "../content/catalog.ts";
 import { projects, publicDemoUrl, publicProjects } from "../content/projects.ts";
-import { digitalPrices, getSolution, solutions } from "../content/solutions.ts";
+import { getSolution, solutions } from "../content/solutions.ts";
 import { segmentBundles } from "../content/segments.ts";
 
 const allText = JSON.stringify([products, solutions, segmentBundles]).toLowerCase();
@@ -17,13 +17,10 @@ test("todas as linhas pedidas existem no catálogo Tap", () => {
   assert.ok(getProduct("configurator", "gorod-configurator"));
 });
 
-test("preço oculto mostra 'Sob consulta' e a chave geral força ocultar", () => {
-  const essential = getProduct("tap", "essential")!;
-  assert.equal(priceLabel(essential), "Sob consulta");
-  const signature = getProduct("tap", "signature")!;
-  assert.equal(showsPrice(signature), true);
-  assert.match(priceLabel(signature), /169,90/);
-  assert.equal(catalogConfig.showPrices, true);
+test("nenhum preço é publicado: todos os produtos são sob orçamento", () => {
+  for (const product of products) assert.equal(priceLabel(), "Sob orçamento");
+  assert.ok(!/R\$\s?\d/.test(JSON.stringify([products, solutions])), "há valor em reais no catálogo");
+  assert.ok(!/a partir de r\$/.test(allText));
 });
 
 test("rotas de produto são as combinadas", () => {
@@ -42,15 +39,6 @@ test("nenhum texto promete emissão fiscal, homologação ou resultados quantita
   const pdv = getSolution("pdv")!;
   assert.ok(pdv.notices?.some((item) => /emissão fiscal/i.test(item)));
   for (const forbidden of ["emite nfc-e", "emissão fiscal inclusa", "com emissão fiscal", "homologado", "aumento de", "% de", "garantimos"]) assert.ok(!allText.includes(forbidden), forbidden);
-});
-
-test("preços de Gorod Digital seguem a configuração central", () => {
-  assert.equal(getSolution("landing-pages")!.priceFrom, digitalPrices.landing);
-  assert.equal(getSolution("sites")!.priceFrom, digitalPrices.site);
-  assert.equal(getSolution("e-commerce")!.priceFrom, digitalPrices.ecommerce);
-  assert.equal(digitalPrices.landing, 497);
-  assert.equal(digitalPrices.site, 1200);
-  assert.equal(digitalPrices.ecommerce, 2500);
 });
 
 test("projeto oculto ou sem autorização não vaza para o público", () => {

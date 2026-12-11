@@ -15,6 +15,7 @@ export const segmentBundles: SegmentBundle[] = [
     { label: "Displays NFC", href: "/produtos/gorod-tap/business" },
     { label: "Dashboards", href: "/solucoes/business-intelligence" },
     { label: "Automações", href: "/solucoes/automacoes" },
+    { label: "Emissão de NFS-e", href: "/solucoes/emissor-nfse" },
   ] },
   { id: "lojas", name: "Lojas", summary: "Vender no balcão e online, com estoque sob controle.", offers: [
     { label: "Displays NFC", href: "/produtos/gorod-tap/business" },

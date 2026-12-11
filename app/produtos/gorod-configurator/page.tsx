@@ -4,6 +4,7 @@ import { FaqList } from "@/components/faq";
 import { ProductSchematic } from "@/components/product-visual";
 import { QuoteActions } from "@/components/quote-actions";
 import { DemoVideo } from "@/components/demo-video";
+import { configuratorLiveDemoUrl } from "@/content/catalog";
 import { availabilityLabels, configuratorCapabilities, configuratorDemoVideo, configuratorModalities, configuratorSegments, divisionInfo, getProduct, productPath } from "@/content/catalog";
 import { commercialMetadata } from "@/lib/metadata";
 
@@ -31,7 +32,7 @@ export default function ConfiguratorPage() {
       <div className="commercial-grid">{configuratorModalities.map(([title, text]) => <article className="commercial-card" key={title}><h3>{title}</h3><p>{text}</p></article>)}</div></section>
     <section className="shell commercial-section" id="demonstracao"><header className="commercial-heading"><p className="mono">DEMONSTRAÇÃO</p><h2>{configuratorDemoVideo.visible ? "Veja o configurador em funcionamento." : "Demonstração própria em preparação."}</h2><p>{configuratorDemoVideo.visible ? "Cor, nome, ícone e troca de modelo aplicados em tempo real a um produto 3D, no navegador. A versão para testar online ainda não foi publicada; peça uma demonstração para ver com o seu produto." : "O configurador genérico está sendo desenvolvido e a demonstração pública ainda não foi publicada. Enquanto isso, mostramos o conceito em uma demonstração comercial e levantamos o escopo do seu produto."}</p></header>
       {configuratorDemoVideo.visible && <figure className="demo-video-frame"><DemoVideo src={configuratorDemoVideo.src} poster={configuratorDemoVideo.poster} label={configuratorDemoVideo.label} /><figcaption>{configuratorDemoVideo.caption}</figcaption></figure>}
-      <div className="button-row"><Link className="button" href="/contato?servico=configurator&produto=gorod-configurator&acao=demonstracao">Solicitar demonstração <ArrowUpRight size={17} /></Link></div></section>
+      <div className="button-row"><Link className="button" href="/contato?servico=configurator&produto=gorod-configurator&acao=demonstracao">Solicitar demonstração <ArrowUpRight size={17} /></Link>{configuratorLiveDemoUrl && <a className="button button-ghost" href={configuratorLiveDemoUrl} target="_blank" rel="noreferrer">Experimentar o configurador <ArrowUpRight size={17} /></a>}</div></section>
     <section className="faq shell"><h2>Perguntas frequentes</h2><FaqList items={product.faq} /></section>
     <section className="final-cta shell"><h2>Vamos ver o seu produto em 3D?</h2><p>Conte o que você fabrica ou vende. Definimos o escopo antes de qualquer valor.</p><QuoteActions product={product} demo /></section>
   </main>;

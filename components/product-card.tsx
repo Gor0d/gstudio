@@ -14,7 +14,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="product-card-meta"><span className="stage-badge">{availabilityLabels[product.availability]}</span><span className="mono">{product.category}</span></div>
       <h3><Link href={productPath(product)}>{product.name}</Link></h3>
       <p>{product.shortDescription}</p>
-      <div className="product-card-foot"><strong>{priceLabel(product)}</strong><Link className="text-link" href={productPath(product)}>Ver detalhes <ArrowUpRight size={15} /></Link></div>
+      <div className="product-card-foot"><strong>{priceLabel()}</strong><Link className="text-link" href={productPath(product)}>Ver detalhes <ArrowUpRight size={15} /></Link></div>
     </div>
   </article>;
 }

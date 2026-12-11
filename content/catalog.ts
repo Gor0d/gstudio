@@ -9,9 +9,7 @@ export type Availability = "sob-encomenda" | "em-validacao" | "em-desenvolviment
 export type GalleryKind = "photo" | "mockup" | "screenshot";
 
 export const catalogConfig = {
-  /** Chave geral: false força "Sob consulta" em todos os produtos. */
-  showPrices: true,
-  priceDisclaimer: "Valor inicial de referência, sem frete e sujeito à confirmação de arte, quantidade e prazo. Não é orçamento definitivo.",
+  priceNote: "Sem tabela de preços: o valor é combinado conforme modelo, arte, quantidade e prazo.",
 } as const;
 
 export const availabilityLabels: Record<Availability, string> = {
@@ -48,8 +46,6 @@ export type Product = {
   features: string[];
   /** Medidas aproximadas. Só mostre "confirmed: true" depois de medir o produto final. */
   dimensions?: { widthCm: number; heightCm: number; confirmed: boolean };
-  /** from = valor inicial em reais. visible = aparece no site; false mostra "Sob consulta". */
-  price?: { from: number; visible: boolean };
   availability: Availability;
   audience: string[];
   customization: string[];
@@ -84,7 +80,6 @@ export const products: Product[] = [
     ],
     features: ["Formato retangular padronizado", "NFC e QR Code no mesmo produto", "Base de apoio", "Personalização simplificada", "Destino configurável: avaliações do Google ou outro link"],
     dimensions: { widthCm: 7, heightCm: 10, confirmed: false },
-    price: { from: 79.9, visible: false },
     availability: "em-validacao",
     audience: ["Pequenos estabelecimentos", "Profissionais autônomos", "Barbearias", "Salões de beleza"],
     customization: ["Nome do estabelecimento", "Destino do toque e do QR Code", "Texto de chamada"],
@@ -96,7 +91,7 @@ export const products: Product[] = [
       { q: "As medidas são definitivas?", a: "São aproximadas e serão confirmadas com o produto final." },
     ],
     related: ["business", "signature", "menu"],
-    seo: { title: "Gorod Tap Essential — display NFC para avaliações e contato em Belém", description: "Display NFC e QR Code compacto para barbearias, salões e profissionais autônomos. Valor sob consulta." },
+    seo: { title: "Gorod Tap Essential — display NFC para avaliações e contato em Belém", description: "Display NFC e QR Code compacto para barbearias, salões e profissionais autônomos. Orçamento sob medida." },
     quoteMessage: "Olá! Conheci o {produto} pelo site e gostaria de solicitar um orçamento para meu estabelecimento.",
   },
   {
@@ -112,7 +107,6 @@ export const products: Product[] = [
     ],
     features: ["Logotipo e cores da empresa", "Formato de corte padronizado", "NFC e QR Code", "Base de apoio"],
     dimensions: { widthCm: 10, heightCm: 15, confirmed: false },
-    price: { from: 119.9, visible: false },
     availability: "em-validacao",
     audience: ["Restaurantes", "Clínicas", "Cafeterias", "Academias", "Lojas"],
     customization: ["Logotipo", "Cores da marca", "Texto e destino do toque e do QR Code"],
@@ -139,7 +133,6 @@ export const products: Product[] = [
       "Cada projeto é desenhado sob medida. O valor depende da complexidade do formato e da arte.",
     ],
     features: ["Formatos exclusivos", "Arte personalizada", "Identidade visual do estabelecimento", "NFC e QR Code", "Personalização frente e verso, quando o projeto permitir", "Base de apoio", "Projeto visual sob medida"],
-    price: { from: 169.9, visible: true },
     availability: "sob-encomenda",
     audience: ["Restaurantes e gastronomia", "Hotelaria", "Lojas e boutiques", "Eventos"],
     customization: ["Formato do corte", "Arte e identidade visual", "Frente e verso", "Destino do toque e do QR Code"],
@@ -147,11 +140,11 @@ export const products: Product[] = [
     gallery: [],
     faq: [
       nfcQrFaq,
-      { q: "O preço é fixo?", a: "Não. O valor inicial é uma referência; formato, arte e quantidade definem o orçamento." },
+      { q: "Quanto custa?", a: "Não há tabela fixa: formato, arte e quantidade definem o orçamento." },
       { q: "Quanto tempo leva?", a: "Depende do projeto e da produção. O prazo é informado no orçamento, antes da aprovação." },
     ],
     related: ["business", "menu", "memories"],
-    seo: { title: "Gorod Tap Signature — display NFC totalmente personalizado em Belém", description: "Display NFC e QR Code com formato exclusivo e arte própria para restaurantes, hotéis e lojas. Valor inicial e orçamento sob medida." },
+    seo: { title: "Gorod Tap Signature — display NFC totalmente personalizado em Belém", description: "Display NFC e QR Code com formato exclusivo e arte própria para restaurantes, hotéis e lojas. Orçamento sob medida." },
     quoteMessage: "Olá! Conheci o {produto} pelo site e gostaria de solicitar um orçamento para meu estabelecimento.",
   },
   {
@@ -172,7 +165,7 @@ export const products: Product[] = [
     gallery: [],
     faq: [nfcQrFaq, { q: "Quem não tem NFC consegue ver?", a: "Sim, pelo QR Code ou pelo link do perfil." }],
     related: ["pet", "memories"],
-    seo: { title: "Gorod Tap Card — cartão de visita NFC em Belém", description: "Cartão de visita inteligente com perfil digital, WhatsApp e portfólio, compartilhado por aproximação. Sob consulta." },
+    seo: { title: "Gorod Tap Card — cartão de visita NFC em Belém", description: "Cartão de visita inteligente com perfil digital, WhatsApp e portfólio, compartilhado por aproximação. Orçamento sob medida." },
     quoteMessage: "Olá! Conheci o {produto} pelo site e gostaria de saber mais e solicitar um orçamento.",
   },
   {
@@ -242,7 +235,7 @@ export const products: Product[] = [
     gallery: [],
     faq: [nfcQrFaq, { q: "Vocês fazem o cardápio digital?", a: "Sim, como serviço à parte, conforme o escopo. Também funciona com o link de cardápio que você já usa." }],
     related: ["signature", "business", "essential"],
-    seo: { title: "Gorod Tap Menu — cardápio digital NFC e QR Code para restaurantes em Belém", description: "NFC e QR Code para cardápio digital, avaliações e redes sociais do seu restaurante. Sob consulta." },
+    seo: { title: "Gorod Tap Menu — cardápio digital NFC e QR Code para restaurantes em Belém", description: "NFC e QR Code para cardápio digital, avaliações e redes sociais do seu restaurante. Orçamento sob medida." },
     quoteMessage: "Olá! Conheci o {produto} pelo site e gostaria de solicitar um orçamento para meu restaurante.",
   },
   {
@@ -283,13 +276,8 @@ export function productPath(product: Product) {
   return product.division === "configurator" ? divisionInfo.configurator.path : `${divisionInfo.tap.path}/${product.slug}`;
 }
 
-export function showsPrice(product: Product) {
-  return catalogConfig.showPrices && Boolean(product.price?.visible);
-}
-
-export function priceLabel(product: Product) {
-  if (!showsPrice(product) || !product.price) return "Sob consulta";
-  return `A partir de R$ ${product.price.from.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export function priceLabel() {
+  return "Sob orçamento";
 }
 
 export function quoteMessage(product: Product) {
@@ -324,6 +312,12 @@ export const configuratorCapabilities: { label: string; state: "demonstrado" | "
  * Gravação de tela do configurador genérico (catálogo de demonstração, sem marca de terceiros),
  * feita com `scripts/record-demo.mjs` do repositório gorod-configurator.
  */
+/**
+ * Demonstração interativa publicada do Gorod Configurator. Deixe undefined enquanto não houver
+ * um endereço público no ar: o botão "Experimentar" só aparece quando houver URL.
+ */
+export const configuratorLiveDemoUrl: string | undefined = undefined;
+
 export const configuratorDemoVideo = {
   visible: true,
   src: "/videos/gorod-configurator-demo.mp4",
