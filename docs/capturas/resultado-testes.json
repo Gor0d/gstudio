@@ -1,0 +1,377 @@
+[
+  {
+    "name": "desktop home: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop home: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop produtos: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop produtos: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop tap: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop tap: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop tap-signature: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop tap-signature: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop tap-essential: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop tap-essential: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop tap-pet: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop tap-pet: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop configurator: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop configurator: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop solucoes: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop solucoes: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop solucao-pdv: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop solucao-pdv: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop solucao-landing: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop solucao-landing: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop projetos: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop projetos: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop projeto-villa: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop projeto-villa: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "desktop contato-tap: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "desktop contato-tap: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile home: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile home: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile produtos: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile produtos: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile tap: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile tap: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile tap-signature: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile tap-signature: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile tap-essential: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile tap-essential: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile tap-pet: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile tap-pet: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile configurator: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile configurator: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile solucoes: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile solucoes: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile solucao-pdv: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile solucao-pdv: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile solucao-landing: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile solucao-landing: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile projetos: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile projetos: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile projeto-villa: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile projeto-villa: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mobile contato-tap: sem scroll horizontal",
+    "pass": true,
+    "detail": "overflow=0"
+  },
+  {
+    "name": "mobile contato-tap: sem erros de console",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Signature mostra preço inicial",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "CTA WhatsApp contextualizado",
+    "pass": true,
+    "detail": "https://wa.me/5591982837669?text=Olá! Conheci o Gorod Tap Signature pelo site e gostaria de solicitar um orçamento para "
+  },
+  {
+    "name": "Essential com preço oculto (Sob consulta)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Pet declara que não é rastreador GPS",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Búfalo não aparece em /projetos",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Villa Takuara aparece com status Projeto contratado",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Configurator não aponta para URL de demonstração inexistente",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Configurator separa demonstrado de sob desenvolvimento",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Form: serviço pré-selecionado",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Form: produto de interesse exibido",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Form: campos de quantidade e personalização visíveis",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Form: mensagem pré-preenchida com o produto",
+    "pass": true,
+    "detail": "Tenho interesse no Gorod Tap Signature. "
+  },
+  {
+    "name": "Form: validação mostra erros acessíveis",
+    "pass": true,
+    "detail": "Informe seu nome, com pelo menos 2 caracteres. | Descreva a necessidade em pelo menos 10 caracteres. | Autorize o uso dos dados para responder à solicitação."
+  },
+  {
+    "name": "Form: aria-invalid no campo com erro",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Form: WhatsApp abre com mensagem estruturada (produto, quantidade, origem)",
+    "pass": true,
+    "detail": "https://api.whatsapp.com/send/?phone=5591982837669&text=Olá! Vim pelo site da Gorod Studio.\nNome: Teste Automatizado\nWhatsApp: (91) 98888-7777\nServiço: Gorod Tap — displays e cartões NFC / QR Code\nProduto de interesse: Gorod Tap Signature\nQ"
+  },
+  {
+    "name": "Nav: Produtos → /produtos",
+    "pass": true,
+    "detail": "http://localhost:3000/produtos"
+  },
+  {
+    "name": "Nav: Soluções → /solucoes",
+    "pass": true,
+    "detail": "http://localhost:3000/solucoes"
+  },
+  {
+    "name": "Nav: Projetos → /projetos",
+    "pass": true,
+    "detail": "http://localhost:3000/projetos"
+  },
+  {
+    "name": "Nav: Sobre → /sobre",
+    "pass": true,
+    "detail": "http://localhost:3000/sobre"
+  },
+  {
+    "name": "Nav: Contato → /contato",
+    "pass": true,
+    "detail": "http://localhost:3000/contato"
+  },
+  {
+    "name": "Home: headline comercial",
+    "pass": true,
+    "detail": "Tecnologia que transforma negócios."
+  },
+  {
+    "name": "Home: CTAs primário e secundário",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Links internos (51 únicos) sem quebra",
+    "pass": true,
+    "detail": ""
+  }
+]

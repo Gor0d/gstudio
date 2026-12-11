@@ -1,9 +1,9 @@
 /* Gorod / forest. Centered composition with a procedural particle field. */
 :root {
   --paper: #0B0F0B;
-  --white: #131B15;
-  --ink: #F5F7F2;
-  --muted: #AEB8AE;
+  --white: #141A14;
+  --ink: #E6F0E6;
+  --muted: #C7D8C7;
   --line: #26302A;
   --green: #B8FF67;
   --green-deep: #304b24;
@@ -24,7 +24,7 @@ body { background: var(--paper); }
 .desktop-nav a:hover, .footer-links a:hover { color: #B8FF67; }
 .mobile-nav summary { background: #20231f; border-color: #444a41; }
 .site-footer { background: #0B0F0B; }
-.site-footer p, .footer-links a, .footer-bottom { color: #AEB8AE; }
+.site-footer p, .footer-links a, .footer-bottom { color: #C7D8C7; }
 .whatsapp-fab { background: #1e201c; border-color: #4c5349; }
 .whatsapp-fab:hover { background: #304b24; }
 .studio-home { background: #0B0F0B; }
@@ -33,7 +33,7 @@ body { background: var(--paper); }
 .revelo-hero-content { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 76px; padding-bottom: 30px; }
 .revelo-hero .eyebrow { color: #b5c5ad; letter-spacing: .15em; font-size: .7rem; font-weight: 600; }
 .revelo-hero h1 { max-width: 950px; margin: 30px 0 22px; font-size: clamp(2.8rem, 4.8vw, 4.7rem); line-height: 1.08; letter-spacing: -.048em; font-weight: 600; color: #e8fdde; }
-.revelo-hero h1 em { font-style: normal; color: #F5F7F2; }
+.revelo-hero h1 em { font-style: normal; color: #E6F0E6; }
 .revelo-hero-intro { color: #b6c7af; font-size: 1.04rem; line-height: 1.7; max-width: 680px; margin: 0 0 49px; text-wrap: pretty; }
 .revelo-paths { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 910px); gap: 18px; animation-delay: .38s; }
 .revelo-path { display: flex; flex-direction: column; align-items: center; padding: 26px 25px 23px; background: #121c14f2; border: 1px solid #3e433b; border-radius: 18px; box-shadow: 0 20px 50px #00000016; transition: transform .3s, border-color .3s, background .3s; }
@@ -69,7 +69,7 @@ body { background: var(--paper); }
 .studio-projects .project-card-meta { color: #8f9b89; }
 .studio-stack { background: #121411; border-color: #2b2e29; }
 .studio-stack > span { color: #8e9b88; }
-.studio-contact { background: linear-gradient(120deg, #1c3017, #172115); border: 1px solid #4a5147; color: #F5F7F2; }
+.studio-contact { background: linear-gradient(120deg, #1c3017, #172115); border: 1px solid #4a5147; color: #E6F0E6; }
 .studio-contact .eyebrow { color: #B8FF67; }
 .studio-contact h2 em { color: #c3eea0; font-family: inherit; font-style: normal; }
 .studio-contact p { color: #b8c8b0; }

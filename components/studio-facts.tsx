@@ -1,4 +1,4 @@
-import { projects } from "@/content/projects";
+import { publicProjects as projects } from "@/content/projects";
 import { divisions, processSteps } from "@/content/site";
 
 export function StudioFacts() {

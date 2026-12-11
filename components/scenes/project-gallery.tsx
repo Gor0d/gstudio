@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { projects, stageLabels } from "@/content/projects";
+import { publicProjects as projects, stageLabels } from "@/content/projects";
 import { ProjectVisual } from "@/components/project-visual";
 import { useMotionPreferences } from "@/components/motion-provider";
 

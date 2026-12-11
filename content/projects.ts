@@ -1,11 +1,18 @@
-export type Stage = "estudo" | "prototipo" | "piloto" | "producao";
+export type Stage = "estudo" | "prototipo" | "piloto" | "producao" | "contratado" | "desenvolvimento" | "entregue" | "produto-proprio" | "conceito";
 
 export const stageLabels: Record<Stage, string> = {
   estudo: "Estudo",
-  prototipo: "Protótipo",
+  prototipo: "Protótipo funcional",
   piloto: "Piloto",
   producao: "Em produção",
+  contratado: "Projeto contratado",
+  desenvolvimento: "Em desenvolvimento",
+  entregue: "Entregue",
+  "produto-proprio": "Produto próprio",
+  conceito: "Demonstração conceitual",
 };
+
+export type Authorization = "authorized" | "pending";
 
 export type Project = {
   slug: string;
@@ -19,9 +26,18 @@ export type Project = {
   evidence?: string;
   categories: string[];
   capabilities: string[];
+  features?: string[];
   stack: string[];
   accent: string;
-  visual: "dashboard" | "report" | "workflow" | "modules" | "finance" | "image";
+  visual: "dashboard" | "report" | "workflow" | "modules" | "finance" | "image" | "tap";
+  /** Divisão comercial ligada ao projeto, quando houver (Tap, Configurator ou Digital). */
+  division?: "tap" | "configurator" | "digital";
+  /** false esconde o projeto de listas, páginas e sitemap. Padrão: público. */
+  publicVisible?: boolean;
+  /** Autorização para divulgar a marca, imagens e demonstração. Padrão: authorized. */
+  authorization?: Authorization;
+  /** URL de demonstração. Só é exibida se o projeto for público e autorizado. */
+  demoUrl?: string;
   image?: string;
   imageAlt?: string;
   screenshots?: Array<{
@@ -35,9 +51,29 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "villa-takuara",
+    stage: "contratado",
+    division: "tap",
+    authorization: "pending",
+    title: "Villa Takuara Gastronomia",
+    eyebrow: "Gorod Tap · Projeto contratado",
+    summary: "Três displays inteligentes personalizados, com formato exclusivo e identidade visual própria.",
+    problem: "Um restaurante quer transformar o atendimento em avaliações no Google e em seguidores no Instagram, com um objeto que combine com o ambiente.",
+    solution: "Displays com formato exclusivo de folha e arte própria. O NFC leva às avaliações do Google, e o QR Code abre o Instagram. Inclui apoio na configuração do Perfil da Empresa no Google.",
+    result: "Pedido comercial fechado. A entrega ainda não foi confirmada e não há resultados medidos para divulgar.",
+    features: ["Três displays personalizados", "Formato exclusivo de folha", "NFC para avaliações do Google", "QR Code para o Instagram", "Apoio na configuração do Perfil da Empresa no Google"],
+    categories: ["Produtos"],
+    capabilities: ["NFC", "QR Code", "Design de produto"],
+    stack: ["NFC", "QR Code"],
+    accent: "#B8FF67",
+    visual: "tap",
+    caution: "Fotografias reais serão publicadas após a fabricação e a autorização para divulgação. Sem resultados de avaliações ou vendas.",
+  },
+  {
     slug: "fisiohub",
     stage: "piloto",
-    title: "FisioHUB",
+    title: "MaisFisio HUB / FisioHUB",
+    features: ["Indicadores e dashboards assistenciais", "Escalas clínicas automatizadas", "Gestão de unidades e visão consolidada", "Relatórios e metas", "Auditoria e importação de históricos", "Acesso por convite e isolamento por instituição"],
     eyebrow: "Uso interno · Saúde e operação",
     summary: "Sistema web multiunidade para indicadores assistenciais de fisioterapia, no lugar da coleta manual em planilhas.",
     problem: "Os indicadores assistenciais eram coletados manualmente em planilhas, sem padronização de equipes e setores entre as unidades.",
@@ -50,15 +86,17 @@ export const projects: Project[] = [
     accent: "#b8d66d",
     visual: "dashboard",
     featured: true,
+    evidence: "Baseado na documentação do MaisFisio HUB: aplicação interna por convite. O estágio é apresentado de forma conservadora, sem afirmar contratação comercial ou escala de implantação.",
   },
   {
     slug: "honormed",
     stage: "piloto",
     title: "HonorMed",
+    features: ["Registro de consultas por quantidade", "Produção por instituição e convênio", "Previsão de honorários e recebimentos parciais", "Controle de produção de laudos radiológicos", "Indicadores e importação CSV/XLSX"],
     eyebrow: "Saúde · Controle de honorários",
-    summary: "Controle de produção e recebimento de honorários para médicos, com módulo de laudos.",
+    summary: "Controle de consultas, produção de laudos radiológicos e recebimento de honorários por instituição.",
     problem: "Médicos registram atendimentos e laudos antes de saber o valor do honorário e precisam acompanhar o que foi produzido, o que é esperado e o que foi recebido, por local e convênio.",
-    solution: "Um piloto web (PWA) com registro por quantidade, saldos calculados em SQL, isolamento por médico, módulo de laudos por modalidade e instituição e importação de CSV/XLSX com limites.",
+    solution: "Um piloto web (PWA) com registro por quantidade, saldos calculados em SQL, isolamento por médico, controle de produção de laudos por modalidade e instituição e importação de CSV/XLSX com limites.",
     result: "Demonstra um fluxo de controle financeiro individual com isolamento de dados por usuário. Sem clientes pagantes e sem métricas de uso divulgadas.",
     categories: ["Sistemas", "Dados"],
     capabilities: ["PWA", "Row-level security", "Importação CSV/XLSX"],
@@ -66,13 +104,14 @@ export const projects: Project[] = [
     accent: "#8fd0a8",
     visual: "finance",
     featured: false,
-    evidence: "Baseado no README público do repositório. Os dados do piloto são fictícios.",
-    caution: "Piloto sem cobrança ativa. Não se conecta a sistemas hospitalares. Divulgação sujeita à confirmação da autorização do responsável; sem imagens publicadas.",
+    evidence: "O README documenta um piloto publicado, com autenticação e API reais. A demonstração usa dados fictícios e a cobrança permanece inativa.",
+    caution: "Controla a produção de laudos; não emite laudos e não armazena texto clínico, imagens ou identificação de pacientes. Sem integração hospitalar incluída. Sem capturas com dados reais.",
   },
   {
     slug: "vetwave",
     stage: "piloto",
     title: "VetWave",
+    features: ["Cadastro de animais", "Templates e editor de laudos", "Anexos de imagens", "Imagem de assinatura do responsável", "PDF via impressão do navegador"],
     eyebrow: "Produto vertical · Laudos",
     summary: "Emissão de laudos veterinários com templates, imagens, assinatura e exportação profissional.",
     problem: "Criar laudos repetitivos sem padronização consome tempo e torna difícil manter histórico, imagens e identidade documental.",
@@ -89,6 +128,7 @@ export const projects: Project[] = [
     slug: "ponto-digital-pro",
     stage: "piloto",
     title: "Ponto Digital Pro",
+    features: ["Upload e separação de PDFs", "Assinatura por OTP", "Aprovação por diferentes perfis", "Auditoria e controle documental", "Arquivamento externo apenas simulado"],
     eyebrow: "Fluxo documental · Auditoria",
     summary: "Da folha enviada pelo gestor à assinatura e conferência do DP, com rastreabilidade por etapa.",
     problem: "Documentos percorriam diferentes perfis e canais, criando retrabalho, pouca visibilidade de status e dificuldade de auditoria.",
@@ -121,16 +161,19 @@ export const projects: Project[] = [
   },
   {
     slug: "mei-saas",
-    stage: "piloto",
+    stage: "prototipo",
     title: "MEI SaaS",
+    features: ["Clientes e prestadores por organização", "Registro de horas e cálculo de valores", "Consulta paginada com filtros", "Vínculo transacional entre horas e faturas", "Autenticação e isolamento multi-tenant"],
     eyebrow: "SaaS · Pequenos negócios",
     summary: "Horas, clientes, prestadores, faturas e indicadores reunidos para quem presta serviços.",
     problem: "Profissionais independentes controlam tempo, faturamento e notas em arquivos separados, sem visão consolidada do negócio.",
-    solution: "Um SaaS multi-tenant com registro de horas, clientes, prestadores, faturas, relatórios, limites e planos de assinatura.",
-    result: "Demonstra um produto multiusuário com planos de assinatura e integrações financeiras em estruturação. Sem métricas de uso divulgadas.",
+    solution: "Um SaaS multi-tenant com registros de horas, clientes, prestadores e faturas. As APIs de horas e faturas aplicam isolamento por organização, filtros e cálculos de valores.",
+    result: "O código demonstra cadastro de horas e vínculo transacional com faturas. A operação comercial e as integrações financeiras não foram validadas nesta revisão.",
+    evidence: "Verificados o schema Prisma e os handlers de horas e faturas. Classificação conservadora como protótipo, sem evidência de operação em produção.",
+    caution: "Faturas registradas no sistema não representam emissão fiscal homologada. Cobrança e integrações de pagamento não são apresentadas como operacionais.",
     categories: ["Sistemas", "Dados"],
     capabilities: ["SaaS", "Faturamento", "Relatórios"],
-    stack: ["Next.js", "Prisma", "PostgreSQL", "NextAuth", "Redis", "Stripe", "Asaas"],
+    stack: ["Next.js", "Prisma", "PostgreSQL", "NextAuth"],
     accent: "#f3cf70",
     visual: "finance",
     featured: true,
@@ -139,6 +182,7 @@ export const projects: Project[] = [
     slug: "economia",
     stage: "producao",
     title: "EconomIA",
+    features: ["Comparação de custos por consumo de tokens", "Catálogo de modelos versionado", "API REST", "Contrato OpenAPI", "Integração com assistentes via MCP"],
     eyebrow: "Produto próprio · IA",
     summary: "Comparação de custos de modelos de IA para pessoas, APIs e assistentes.",
     problem: "Preços de modelos ficam distribuídos entre provedores e usam unidades diferentes, dificultando comparações práticas.",
@@ -158,7 +202,7 @@ export const projects: Project[] = [
         caption: "Calculadora publicada · comparação de provedores e estimativa de consumo",
       },
     ],
-    evidence: "O repositório indica que limites de uso mais robustos e páginas de privacidade e termos estão pendentes antes de divulgação ampla.",
+    evidence: "O README documenta API REST, contrato OpenAPI e servidor MCP remoto. Limites de uso serverless são descritos como melhor esforço; a disponibilidade da interface não representa SLA corporativo.",
     featured: true,
   },
   {
@@ -181,6 +225,7 @@ export const projects: Project[] = [
     slug: "visionlol",
     stage: "piloto",
     title: "VisionLOL",
+    features: ["Integração com a Riot Games API", "Roster e múltiplas contas", "Dashboards e radar de desempenho", "Histórico e visualização analítica", "Telemetria local e agentes distribuídos"],
     eyebrow: "Dados · Integrações",
     summary: "Monitoramento competitivo com dados de partidas, scrims e telemetria local.",
     problem: "Times competitivos precisam reunir desempenho individual, partidas e observação ao vivo em uma leitura única.",
@@ -211,6 +256,7 @@ export const projects: Project[] = [
     slug: "readmission-ml",
     stage: "estudo",
     title: "Risco de readmissão",
+    features: ["Ensemble de rede neural e XGBoost", "Explicabilidade com SHAP", "API FastAPI", "Interface Streamlit", "Exploração experimental de risco"],
     eyebrow: "Machine Learning · Explicabilidade",
     summary: "Pipeline explicável para explorar risco de readmissão hospitalar em 30 dias.",
     problem: "A priorização de acompanhamento pós-alta exige explorar muitos sinais clínicos e operacionais de forma consistente.",
@@ -220,7 +266,7 @@ export const projects: Project[] = [
     capabilities: ["ML", "Explicabilidade", "API"],
     stack: ["TensorFlow", "XGBoost", "SHAP", "FastAPI", "Streamlit", "Docker"],
     accent: "#f4df3f",
-    evidence: "O limiar de decisão foi calibrado no próprio conjunto de teste, então as métricas (ROC-AUC de cerca de 0,69) podem ser otimistas e não indicam validade clínica.",
+    evidence: "Estudo documentado com XGBoost, rede neural, SHAP, FastAPI e Streamlit. Não foram validadas métricas para utilização clínica nesta revisão.",
     visual: "image",
     image: "/images/projects/readmission-ml.png",
     imageAlt: "Tela experimental exibindo estimativa de risco de readmissão",
@@ -245,8 +291,20 @@ export const projects: Project[] = [
   },
 ];
 
-export const categories = ["Todos", "Web", "Sistemas", "Dados", "IA", "Automação"];
+export const categories = ["Todos", "Produtos", "Web", "Sistemas", "Dados", "IA", "Automação"];
+
+export function isPublic(project: Project) {
+  return project.publicVisible !== false;
+}
+
+/** Projetos que podem aparecer no site: listas, páginas, sitemap e contagens usam só estes. */
+export const publicProjects = projects.filter(isPublic);
 
 export function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
+  return publicProjects.find((project) => project.slug === slug);
+}
+
+/** A demonstração só é mostrada com projeto público e autorizado. */
+export function publicDemoUrl(project: Project) {
+  return isPublic(project) && project.authorization !== "pending" ? project.demoUrl : undefined;
 }

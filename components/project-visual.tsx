@@ -1,7 +1,11 @@
 import Image from "next/image";
 import type { Project } from "@/content/projects";
+import { ProductSchematic } from "@/components/product-visual";
 
 export function ProjectVisual({ project, priority = false }: { project: Project; priority?: boolean }) {
+  if (project.visual === "tap") {
+    return <div className="project-visual visual-tap" style={{ viewTransitionName: "project-" + project.slug } as React.CSSProperties}><ProductSchematic product={{ slug: "signature", name: project.title, division: "tap" }} caption={false} /></div>;
+  }
   if (project.visual === "image" && project.image) {
     return <div className={"project-visual image-visual" + (project.slug === "economia" ? " image-contain" : "")} style={{ "--project-accent": project.accent, viewTransitionName: "project-" + project.slug } as React.CSSProperties}><Image src={project.image} alt={project.imageAlt || ""} fill sizes="(max-width: 760px) 92vw, 54vw" priority={priority} /></div>;
   }
