@@ -1,6 +1,6 @@
 # Relatório de testes — catálogo de produtos e soluções
 
-Executado em 07/12/2026 contra o **build de produção** local (`npm run build:vercel` + `next start`), em Edge controlado por Playwright, em desktop (1440×900) e celular (390×844).
+Executado em 11/12/2026 contra o **build de produção** local (`npm run build:vercel` + `next start`), em Edge controlado por Playwright, em desktop (1440×900) e celular (390×844).
 
 ## Resumo
 
@@ -8,13 +8,13 @@ Executado em 07/12/2026 contra o **build de produção** local (`npm run build:v
 |---|---|
 | `npm run lint` | sem erros nem avisos |
 | `npm run typecheck` (`tsc --noEmit`) | sem erros |
-| `npm run build:vercel` | sucesso, 49 páginas estáticas |
-| `npm run test:commercial` (leads + catálogo) | 27 de 27 aprovados (17 do endpoint de leads, 10 novos do catálogo) |
-| Suíte E2E de navegador (`tests/e2e/produtos.e2e.mjs`) | **75 de 75 aprovados** |
+| `npm run build:vercel` | sucesso, 50 páginas estáticas |
+| `npm run test:commercial` (leads + catálogo) | 26 de 26 aprovados (17 do endpoint de leads, 9 do catálogo) |
+| Suíte E2E de navegador (`tests/e2e/produtos.e2e.mjs`) | **91 de 91 aprovados** |
 
 ## Suíte de navegador
 
-Para cada uma das 13 páginas principais, em desktop e celular: ausência de scroll horizontal e de erros de console. Depois, os fluxos comerciais.
+Para cada uma das 15 páginas principais, em desktop e celular: ausência de scroll horizontal e de erros de console. Depois, os fluxos comerciais.
 
 | | Verificação |
 |---|---|
@@ -38,6 +38,10 @@ Para cada uma das 13 páginas principais, em desktop e celular: ausência de scr
 | ✅ | desktop solucao-pdv: sem erros de console |
 | ✅ | desktop solucao-landing: sem scroll horizontal |
 | ✅ | desktop solucao-landing: sem erros de console |
+| ✅ | desktop solucao-nfse: sem scroll horizontal |
+| ✅ | desktop solucao-nfse: sem erros de console |
+| ✅ | desktop solucao-rt: sem scroll horizontal |
+| ✅ | desktop solucao-rt: sem erros de console |
 | ✅ | desktop projetos: sem scroll horizontal |
 | ✅ | desktop projetos: sem erros de console |
 | ✅ | desktop projeto-villa: sem scroll horizontal |
@@ -64,20 +68,32 @@ Para cada uma das 13 páginas principais, em desktop e celular: ausência de scr
 | ✅ | mobile solucao-pdv: sem erros de console |
 | ✅ | mobile solucao-landing: sem scroll horizontal |
 | ✅ | mobile solucao-landing: sem erros de console |
+| ✅ | mobile solucao-nfse: sem scroll horizontal |
+| ✅ | mobile solucao-nfse: sem erros de console |
+| ✅ | mobile solucao-rt: sem scroll horizontal |
+| ✅ | mobile solucao-rt: sem erros de console |
 | ✅ | mobile projetos: sem scroll horizontal |
 | ✅ | mobile projetos: sem erros de console |
 | ✅ | mobile projeto-villa: sem scroll horizontal |
 | ✅ | mobile projeto-villa: sem erros de console |
 | ✅ | mobile contato-tap: sem scroll horizontal |
 | ✅ | mobile contato-tap: sem erros de console |
-| ✅ | Signature mostra preço inicial |
+| ✅ | Signature sem preço publicado (Sob orçamento) |
 | ✅ | CTA WhatsApp contextualizado |
-| ✅ | Essential com preço oculto (Sob consulta) |
+| ✅ | Essential sem preço publicado |
 | ✅ | Pet declara que não é rastreador GPS |
-| ✅ | Búfalo não aparece em /projetos |
+| ✅ | Projetos ocultos não aparecem em /projetos |
 | ✅ | Villa Takuara aparece com status Projeto contratado |
 | ✅ | Configurator não aponta para URL de demonstração inexistente |
 | ✅ | Configurator separa demonstrado de sob desenvolvimento |
+| ✅ | Sem "a partir de R$" em / |
+| ✅ | Sem "a partir de R$" em /produtos |
+| ✅ | Sem "a partir de R$" em /solucoes |
+| ✅ | Sem "a partir de R$" em /solucoes/landing-pages |
+| ✅ | Sem "a partir de R$" em /solucoes/sites |
+| ✅ | /precos redireciona para /solucoes |
+| ✅ | Calculadora credita a Receita Federal e linka o repositório oficial |
+| ✅ | Emissor NFS-e delimita escopo (Belém, sem NF-e/NFC-e) |
 | ✅ | Form: serviço pré-selecionado |
 | ✅ | Form: produto de interesse exibido |
 | ✅ | Form: campos de quantidade e personalização visíveis |
@@ -92,7 +108,7 @@ Para cada uma das 13 páginas principais, em desktop e celular: ausência de scr
 | ✅ | Nav: Contato → /contato |
 | ✅ | Home: headline comercial |
 | ✅ | Home: CTAs primário e secundário |
-| ✅ | Links internos (51 únicos) sem quebra |
+| ✅ | Links internos (53 únicos) sem quebra |
 
 ## Capturas
 

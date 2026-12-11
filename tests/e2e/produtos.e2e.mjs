@@ -7,7 +7,7 @@ const OUT = process.argv[2], BASE = "http://localhost:3000";
 const b = await chromium.launch({ executablePath: process.env.BROWSER_PATH ?? "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" });
 const results = [];
 const ok = (name, pass, detail = "") => { results.push({ name, pass, detail }); console.log(pass ? "PASS" : "FAIL", name, detail); };
-const pages = [["home", "/"], ["produtos", "/produtos"], ["tap", "/produtos/gorod-tap"], ["tap-signature", "/produtos/gorod-tap/signature"], ["tap-essential", "/produtos/gorod-tap/essential"], ["tap-pet", "/produtos/gorod-tap/pet"], ["configurator", "/produtos/gorod-configurator"], ["solucoes", "/solucoes"], ["solucao-pdv", "/solucoes/pdv"], ["solucao-landing", "/solucoes/landing-pages"], ["projetos", "/projetos"], ["projeto-villa", "/projetos/villa-takuara"], ["contato-tap", "/contato?servico=tap&produto=tap-signature&utm_source=prospeccao&utm_medium=whatsapp"]];
+const pages = [["home", "/"], ["produtos", "/produtos"], ["tap", "/produtos/gorod-tap"], ["tap-signature", "/produtos/gorod-tap/signature"], ["tap-essential", "/produtos/gorod-tap/essential"], ["tap-pet", "/produtos/gorod-tap/pet"], ["configurator", "/produtos/gorod-configurator"], ["solucoes", "/solucoes"], ["solucao-pdv", "/solucoes/pdv"], ["solucao-landing", "/solucoes/landing-pages"], ["solucao-nfse", "/solucoes/emissor-nfse"], ["solucao-rt", "/solucoes/calculadora-reforma-tributaria"], ["projetos", "/projetos"], ["projeto-villa", "/projetos/villa-takuara"], ["contato-tap", "/contato?servico=tap&produto=tap-signature&utm_source=prospeccao&utm_medium=whatsapp"]];
 for (const [label, vp] of [["desktop", { width: 1440, height: 900 }], ["mobile", { width: 390, height: 844 }]]) {
   const ctx = await b.newContext({ viewport: vp, isMobile: label === "mobile", deviceScaleFactor: 1 });
   const p = await ctx.newPage();
@@ -30,22 +30,34 @@ const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
 const p = await ctx.newPage();
 await p.goto(BASE + "/produtos/gorod-tap/signature", { waitUntil: "networkidle" });
 const html = await p.content();
-ok("Signature mostra preço inicial", html.includes("A partir de R$ 169,90"));
+ok("Signature sem preço publicado (Sob orçamento)", html.includes("Sob orçamento") && !/R\$\s?\d/.test(html));
 const wa = await p.locator("a[href^='https://wa.me/']").first().getAttribute("href");
 ok("CTA WhatsApp contextualizado", decodeURIComponent(wa).includes("Gorod Tap Signature") && wa.includes("5591982837669"), decodeURIComponent(wa).slice(0, 120));
 await p.goto(BASE + "/produtos/gorod-tap/essential", { waitUntil: "networkidle" });
-ok("Essential com preço oculto (Sob consulta)", (await p.content()).includes("Sob consulta") && !(await p.content()).includes("79,90"));
+ok("Essential sem preço publicado", (await p.content()).includes("Sob orçamento") && !(await p.content()).includes("79,90"));
 await p.goto(BASE + "/produtos/gorod-tap/pet", { waitUntil: "networkidle" });
 const pet = await p.content();
 ok("Pet declara que não é rastreador GPS", pet.includes("Não é um rastreador GPS"));
 await p.goto(BASE + "/projetos", { waitUntil: "networkidle" });
 const proj = await p.content();
-ok("Búfalo não aparece em /projetos", !/b[uú]falo/i.test(proj) && !proj.includes("bufalo-growler"));
+ok("Projetos ocultos não aparecem em /projetos", !proj.includes("publicVisible"));
 ok("Villa Takuara aparece com status Projeto contratado", proj.includes("Villa Takuara") && proj.includes("Projeto contratado"));
 await p.goto(BASE + "/produtos/gorod-configurator", { waitUntil: "networkidle" });
 const cfg = await p.content();
-ok("Configurator não aponta para URL de demonstração inexistente", !cfg.includes("bufalo-growler") && !cfg.includes("vercel.app/\""));
-ok("Configurator separa demonstrado de sob desenvolvimento", cfg.includes("Demonstrado em protótipo") && cfg.includes("Sob desenvolvimento"));
+ok("Configurator não aponta para URL de demonstração inexistente", !cfg.includes("vercel.app/\""));
+ok("Configurator separa demonstrado de sob desenvolvimento", cfg.includes("Funciona na demonstração") && cfg.includes("Sob desenvolvimento"));
+for (const path of ["/", "/produtos", "/solucoes", "/solucoes/landing-pages", "/solucoes/sites"]) {
+  await p.goto(BASE + path, { waitUntil: "networkidle" });
+  ok(`Sem "a partir de R$" em ${path}`, !/a partir de R\$/i.test(await p.content()));
+}
+await p.goto(BASE + "/precos", { waitUntil: "networkidle" });
+ok("/precos redireciona para /solucoes", new URL(p.url()).pathname === "/solucoes", p.url());
+await p.goto(BASE + "/solucoes/calculadora-reforma-tributaria", { waitUntil: "networkidle" });
+const rt = await p.content();
+ok("Calculadora credita a Receita Federal e linka o repositório oficial", rt.includes("Receita Federal") && rt.includes("github.com/ReceitaFederal/calculadora-rtc-regime-regular"));
+await p.goto(BASE + "/solucoes/emissor-nfse", { waitUntil: "networkidle" });
+const nf = await p.content();
+ok("Emissor NFS-e delimita escopo (Belém, sem NF-e/NFC-e)", nf.includes("Belém") && nf.includes("NF-e e NFC-e"));
 // Formulário
 await p.goto(BASE + "/contato?servico=tap&produto=tap-signature&utm_source=prospeccao&utm_medium=whatsapp", { waitUntil: "networkidle" });
 ok("Form: serviço pré-selecionado", (await p.locator("#service").inputValue()) === "tap");

@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ProductSchematic } from "@/components/product-visual";
 import { divisionInfo, getProduct, tapProducts } from "@/content/catalog";
 import { segmentBundles } from "@/content/segments";
-import { solutionPriceLabel, solutions } from "@/content/solutions";
+import { solutions } from "@/content/solutions";
 
 /** Home: as duas linhas de produtos, cada uma com apresentação própria. */
 export function ProductsSection() {
@@ -29,7 +29,7 @@ export function DigitalSolutionsGrid() {
   return <section className="shell commercial-section" aria-labelledby="digital-title">
     <header className="commercial-heading"><p className="mono">GOROD DIGITAL</p><h2 id="digital-title">Software, dados e IA para a sua operação.</h2></header>
     <div className="commercial-grid">{solutions.map((solution) => <article className="commercial-card" key={solution.slug}>
-      <div className="commercial-card-top"><span className="mono">{solutionPriceLabel(solution)}</span></div>
+      <div className="commercial-card-top"><span className="mono">Sob orçamento</span></div>
       <h3>{solution.name}</h3><p className="commercial-problem">{solution.problem}</p>
       <Link className="text-link" href={`/solucoes/${solution.slug}`}>Ver solução <ArrowUpRight size={16} /></Link>
     </article>)}</div>
