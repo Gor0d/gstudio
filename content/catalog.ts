@@ -327,7 +327,7 @@ export const configuratorCapabilities: { label: string; state: "demonstrado" | "
  * Demonstração interativa publicada do Gorod Configurator. Deixe undefined enquanto não houver
  * um endereço público no ar: o botão "Experimentar" só aparece quando houver URL.
  */
-export const configuratorLiveDemoUrl: string | undefined = undefined;
+export const configuratorLiveDemoUrl: string | undefined = "https://gorod-configurator.vercel.app";
 
 export const configuratorDemoVideo = {
   visible: true,

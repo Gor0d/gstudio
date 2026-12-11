@@ -105,7 +105,6 @@ Metadados únicos por página (título, descrição, canonical, Open Graph), com
 | Foto/mockup de Card, Pet, Memories e Menu | Galeria |
 | Autorização da Búfalo Growler para marca e demonstração | Tornar o protótipo público |
 | URL da demonstração própria do Configurator | Botão de demonstração |
-| URL pública do Gorod Configurator | Ativar o botão "Experimentar" (`configuratorLiveDemoUrl` em `content/catalog.ts`) |
 
 ## 10. Deploy
 
