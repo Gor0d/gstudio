@@ -1,9 +1,9 @@
 // Gera PROSPECCAO_COMERCIAL.md a partir dos dados do catálogo, para as URLs e textos nunca ficarem defasados.
 // Uso: npm run prospeccao
 import { writeFileSync } from "node:fs";
-import { availabilityLabels, catalogConfig, divisionInfo, priceLabel, productPath, products } from "../content/catalog.ts";
+import { availabilityLabels, divisionInfo, productPath, products } from "../content/catalog.ts";
 import { segmentBundles } from "../content/segments.ts";
-import { digitalPriceNote, solutionPriceLabel, solutions } from "../content/solutions.ts";
+import { digitalPriceNote, solutions } from "../content/solutions.ts";
 import { SITE_URL } from "../content/site.ts";
 
 const url = (path: string, campaign?: string) => `${SITE_URL}${path}${campaign ? `?utm_source=prospeccao&utm_medium=mensagem&utm_campaign=${campaign}` : ""}`;
@@ -19,7 +19,7 @@ out("## Posicionamento");
 out();
 out("A Gorod Studio é uma empresa de tecnologia de Belém (PA) que desenvolve produtos próprios (Gorod Tap e Gorod Configurator) e soluções digitais sob medida (Gorod Digital), com atendimento presencial em Belém e remoto em todo o Brasil.");
 out();
-out("Regras para mensagens: não citar clientes sem autorização, não prometer resultados, não afirmar emissão fiscal e tratar valores como iniciais, nunca como orçamento definitivo.");
+out("Regras para mensagens: não citar clientes sem autorização, não prometer resultados, não afirmar emissão fiscal e não citar preços: todo valor é combinado em orçamento.");
 out();
 out("## Produtos");
 out();
@@ -29,7 +29,7 @@ for (const product of products) {
   out();
   out(`- URL: ${url(path, product.slug)}`);
   out(`- Divisão: ${divisionInfo[product.division].name} · ${product.category}`);
-  out(`- Valor: ${priceLabel(product)}${catalogConfig.showPrices && product.price?.visible ? " (inicial, sujeito a confirmação)" : ""}`);
+  out("- Valor: sob orçamento");
   out(`- Disponibilidade: ${availabilityLabels[product.availability]}`);
   out(`- Descrição: ${product.shortDescription}`);
   out(`- Segmentos recomendados: ${product.audience.join("; ")}`);
@@ -42,7 +42,7 @@ for (const solution of solutions) {
   out(`### ${solution.name}`);
   out();
   out(`- URL: ${url(`/solucoes/${solution.slug}`, solution.slug)}`);
-  out(`- Valor: ${solutionPriceLabel(solution)}`);
+  out("- Valor: sob orçamento");
   out(`- Problema que resolve: ${solution.problem}`);
   out(`- Descrição: ${solution.intro}`);
   out(`- Segmentos recomendados: ${solution.audience.join("; ")}`);

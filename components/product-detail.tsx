@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
 import { ProductSchematic } from "@/components/product-visual";
 import { QuoteActions } from "@/components/quote-actions";
-import { type Product, availabilityLabels, catalogConfig, divisionInfo, getProduct, priceLabel, productPath, showsPrice } from "@/content/catalog";
+import { type Product, availabilityLabels, catalogConfig, divisionInfo, getProduct, priceLabel, productPath } from "@/content/catalog";
 import { SITE_URL } from "@/content/site";
 
 /** Página de produto reutilizável: todo o conteúdo vem de content/catalog.ts. */
@@ -27,11 +27,11 @@ export function ProductDetail({ product }: { product: Product }) {
         <h1>{product.name}</h1>
         <p>{product.shortDescription}</p>
         <dl className="product-facts">
-          <div><dt>Valor</dt><dd>{priceLabel(product)}</dd></div>
+          <div><dt>Valor</dt><dd>{priceLabel()}</dd></div>
           <div><dt>Disponibilidade</dt><dd>{availabilityLabels[product.availability]}</dd></div>
           {product.dimensions && <div><dt>Medidas</dt><dd>≈ {product.dimensions.widthCm} × {product.dimensions.heightCm} cm{product.dimensions.confirmed ? "" : " (a confirmar)"}</dd></div>}
         </dl>
-        {showsPrice(product) && <p className="form-hint">{catalogConfig.priceDisclaimer}</p>}
+        <p className="form-hint">{catalogConfig.priceNote}</p>
         <QuoteActions product={product} demo={product.division === "configurator"} />
       </div>
       <div className="product-hero-visual">{photos.length ? <div className="product-photo"><Image src={photos[0].src} alt={photos[0].alt} fill priority sizes="(max-width: 980px) 92vw, 560px" /></div> : <ProductSchematic product={product} />}</div>

@@ -5,7 +5,7 @@ Branch: `feat/produtos-catalogo`. Versão anterior preservada em `backup/pre-pro
 ## 1. Auditoria resumida
 
 - **Stack preservada:** Next.js 16 (App Router), React 19, TypeScript, CSS próprio, GSAP/Lenis/Motion já existentes. Nenhuma dependência nova.
-- **Preservado sem alteração:** identidade visual (logo Slash, Inter), cena e animações da home, `/api/leads` e o formulário com validação, consentimento e antispam, `/precos`, `/gorod-ai`, `/privacidade`, `/servicos/*`, páginas de projeto.
+- **Preservado sem alteração:** identidade visual (logo Slash, Inter), cena e animações da home, `/api/leads` e o formulário com validação, consentimento e antispam, `/gorod-ai`, `/privacidade`, `/servicos/*`, páginas de projeto.
 - **Estendido:** header, footer, home, `/solucoes`, `/projetos`, formulário de contato, sitemap, analytics (eventos), tipos de projeto.
 
 ## 2. Divisões comerciais
@@ -31,13 +31,16 @@ A marca é uma só: as divisões usam os mesmos tokens, tipografia e componentes
 | `/solucoes/landing-pages` `sites` `e-commerce` `pdv` `sistemas` `business-intelligence` `automacoes` `inteligencia-artificial` | Uma página por solução |
 | `/projetos`, `/projetos/<slug>` | Portfólio com status; só projetos públicos |
 | `/contato` | Orçamento; aceita `?servico=`, `?produto=`, `?solucao=`, `?acao=demonstracao`, `?projeto=` e `utm_*` |
-| `/servicos/*`, `/precos`, `/gorod-ai` | Mantidos da V2 |
+| `/servicos/*`, `/gorod-ai` | Mantidos da V2 |
+| `/solucoes/emissor-nfse` | Emissor de NFS-e integrado ao sistema do cliente |
+| `/solucoes/calculadora-reforma-tributaria` | Implantação da calculadora oficial (Receita Federal) de CBS/IBS |
+| `/precos` | Redireciona para `/solucoes` (preços não são publicados) |
 
 ## 4. Modelo de dados
 
 Tudo o que as páginas exibem vem de arquivos em `content/`. Os componentes não têm preço nem texto de produto.
 
-- `content/catalog.ts`: `Product` (id, slug, nome, divisão, categoria, descrições, características, dimensões com `confirmed`, preço com `visible`, disponibilidade, galeria com `authorized`, avisos, FAQ, relacionados, SEO, mensagem de WhatsApp). Também `catalogConfig` (chave geral de preços) e os dados do Configurator.
+- `content/catalog.ts`: `Product` (id, slug, nome, divisão, categoria, descrições, características, dimensões com `confirmed`, disponibilidade, galeria com `authorized`, avisos, FAQ, relacionados, SEO, mensagem de WhatsApp). Também `catalogConfig` (chave geral de preços) e os dados do Configurator.
 - `content/solutions.ts`: `Solution` e **`digitalPrices`**, a única fonte dos valores iniciais de Gorod Digital.
 - `content/segments.ts`: combinações por segmento.
 - `content/projects.ts`: `Project` com `stage`, `division`, `publicVisible`, `authorization`, `demoUrl`.
@@ -51,10 +54,8 @@ Os imports nesses arquivos são relativos com `.ts`, o que permite rodar scripts
 2. Se quiser uma ilustração própria, registre o `slug` em `variantBySlug` (`components/product-visual.tsx`).
 3. Pronto: a página `/produtos/gorod-tap/<slug>`, o card, o sitemap e o `PROSPECCAO_COMERCIAL.md` (rode `npm run prospeccao`) passam a incluí-lo.
 
-### Atualizar preços
-- **Produtos físicos:** `price: { from, visible }` no produto. `visible: false` mostra "Sob consulta". Para ocultar todos de uma vez, `catalogConfig.showPrices = false`.
-- **Gorod Digital:** `digitalPrices` em `content/solutions.ts`. Home, `/precos`, FAQ, metadados e páginas de solução leem de lá.
-- **Padrões atuais:** Essential e Business com preço oculto (aguardam validação de custos); Signature visível "a partir de R$ 169,90". Landing R$ 497, site R$ 1.200, e-commerce R$ 2.500.
+### Preços
+O site **não publica preços**: todos os projetos e produtos são negociados e aparecem como "Sob orçamento". Não há campos de preço nos dados. A rota antiga `/precos` redireciona para `/solucoes` (`next.config.ts`). O texto padrão sobre orçamento fica em `digitalPriceNote` (`content/solutions.ts`) e `catalogConfig.priceNote` (`content/catalog.ts`). O formulário mantém a faixa de investimento como pergunta opcional ao cliente.
 
 ### Adicionar fotos reais de um produto
 1. Coloque o arquivo em `public/images/produtos/<slug>/` (WebP/JPG, até ~200 KB).
@@ -83,12 +84,14 @@ Metadados únicos por página (título, descrição, canonical, Open Graph), com
 
 ## 8. Limitações conhecidas
 
+- **Calculadora da Reforma Tributária:** o software é da Receita Federal (código aberto, MIT). A Gorod oferece implantação, integração e manutenção, com crédito e link para o repositório oficial.
+- **Emissor de NFS-e:** a experiência é real (produção em Belém), mas o código entregue pertence ao cliente; cada novo cliente recebe uma implantação própria.
+
 - **Sem fotos reais:** os produtos usam ilustração esquemática (identificada como não sendo fotografia). Não há QR Code desenhado, só um bloco rotulado "QR".
 - **Medidas** de Essential e Business são aproximadas e aparecem como "a confirmar".
 - **Navegação:** "Produtos" é um link para `/produtos`, não um menu suspenso com subitens (os subitens estão no rodapé e na página).
 - **Configurator:** sem demonstração própria publicada; nenhum botão aponta para URL inexistente. A demonstração do protótipo (Búfalo) está oculta até autorização.
 - **Villa Takuara** aparece como "Projeto contratado", sem imagens e sem resultados. Confirme a autorização para divulgar o nome do cliente.
-- **Preços novos** (landing R$ 497, site R$ 1.200) ficam abaixo das faixas de mercado pesquisadas; revise antes de divulgar.
 - **Lighthouse e dispositivos reais** não foram medidos (ver relatório de testes).
 
 ## 9. Assets pendentes
@@ -102,7 +105,7 @@ Metadados únicos por página (título, descrição, canonical, Open Graph), com
 | Foto/mockup de Card, Pet, Memories e Menu | Galeria |
 | Autorização da Búfalo Growler para marca e demonstração | Tornar o protótipo público |
 | URL da demonstração própria do Configurator | Botão de demonstração |
-| Validação de custos de Essential e Business | Exibir preço (`visible: true`) |
+| URL pública do Gorod Configurator | Ativar o botão "Experimentar" (`configuratorLiveDemoUrl` em `content/catalog.ts`) |
 
 ## 10. Deploy
 

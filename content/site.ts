@@ -1,12 +1,10 @@
-import { digitalPrices, digitalPriceNote } from "./solutions.ts";
+import { digitalPriceNote } from "./solutions.ts";
 export const SITE_URL = "https://gorod-studio.vercel.app";
 export const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Gorod Studio — Sistemas, dados e IA para a operação funcionar." };
 
 export const pricing = {
-  landing: { label: "Landing page", from: digitalPrices.landing },
-  institutional: { label: "Site institucional", from: digitalPrices.site },
   note: digitalPriceNote,
-  custom: "Sob medida, mediante diagnóstico e orçamento.",
+  custom: "Orçamento sob medida, depois de entender o seu caso.",
 };
 
 export function formatBRL(value: number) {
@@ -33,7 +31,7 @@ export type Division = {
   faq: Faq[];
 };
 
-const webPricing = `Landing page a partir de ${formatBRL(pricing.landing.from)}; site institucional a partir de ${formatBRL(pricing.institutional.from)}. ${pricing.note}`;
+const webPricing = pricing.note;
 
 export const divisions: Division[] = [
   {
@@ -134,7 +132,7 @@ export const differentials = [
 
 export const homeFaq: Faq[] = [
   { q: "Quais empresas vocês atendem?", a: "Negócios locais e empresas com operações mais complexas. O recorte da solução muda; o método é o mesmo." },
-  { q: "Quanto custa?", a: `Landing pages a partir de ${formatBRL(pricing.landing.from)} e sites institucionais a partir de ${formatBRL(pricing.institutional.from)}. Sistemas, BI e IA são orçados após diagnóstico. ${pricing.note}` },
+  { q: "Quanto custa?", a: "Cada projeto é orçado sob medida. Conte o contexto e respondemos com escopo, prazo e valor; sem tabela fixa de preços." },
   { q: "Preciso saber exatamente o que quero?", a: "Não. Conte o problema; o enquadramento da solução faz parte do trabalho." },
   { q: "Como é a primeira conversa?", a: "Entendemos o contexto e dizemos com franqueza se software é o próximo passo certo." },
   { q: "Quais projetos estão em produção?", a: "Cada projeto informa o estágio real. Não tratamos protótipos e estudos como produtos comerciais." },
